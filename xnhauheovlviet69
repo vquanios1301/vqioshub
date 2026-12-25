@@ -1,4 +1,4 @@
--- VQ Hub
+-- vqioshub
 
 local v1 = game:GetService("ReplicatedStorage")
 local v2 = require(v1.Effect.Container.Death)
@@ -8263,7 +8263,7 @@ if game.PlaceId ~= 2753915549 then
 
 						v654 = loadstring(game:HttpGet("https://raw.githubusercontent.com/farehamhz/RedzLib/main/RedzLib"))
 						v654 = v654()
-						v654 = v654:MakeWindow({ Title = "VQ Hub", SubTitle = "by real_redz", SaveFolder = "Redz | redz lib v5.lua" })
+						v654 = v654:MakeWindow({ Title = "vqioshub", SubTitle = "by vqioshub", SaveFolder = "vqioshub" })
 						local v702 = Instance.new("ScreenGui")
 						v702.Name = "ControlGUI"
 						v702.Parent = game.CoreGui
@@ -14280,7 +14280,7 @@ if game.PlaceId ~= 2753915549 then
 
 																						if _u4 then
 																							game.StarterGui:SetCore("SendNotification", {
-																								Title = "VQ Hub",
+																								Title = "vqioshub",
 																								Text = "Use! - Yama or Tushita",
 																								con = "rbxassetid://80424431930361",
 																								Duration = 10,
@@ -18908,7 +18908,7 @@ if game.PlaceId ~= 2753915549 then
 
 							local v1657 = v717["AddSlider"]()
 							v717["AddSlider"](v717, {
-								Title = "Speed Chạy by VQ Hub",
+								Title = "Speed Chạy by vqioshub",
 								["Min"] = 26,
 								["Max"] = 300,
 								Default = v1657["WalkSpeedValue"],
@@ -18927,7 +18927,7 @@ if game.PlaceId ~= 2753915549 then
 							})
 							v1657 = v717["AddSlider"]()
 							v717["AddSlider"](v717, {
-								Title = "Nhảy Cao by VQ Hub",
+								Title = "Nhảy Cao by vqioshub",
 								["Min"] = 50,
 								["Max"] = 500,
 								Default = v1657["JumpValue"],
