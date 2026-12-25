@@ -6133,48 +6133,32 @@ if game.PlaceId ~= 2753915549 then
 							end
 						end
 
-						spawn(function()
-							local v542 = getrawmetatable(game)
-							setreadonly(v542, false)
-							local v546 = newcclosure(function(...)
-								local v543 = getnamecallmethod()
-								local v544 = tostring(v543)
+						-- Arceus X compatibility: the old decompiled hook referenced
+						-- undefined variables (v545/_u0). Install only when the
+						-- executor exposes the required APIs; otherwise skip safely.
+						pcall(function()
+							if type(getrawmetatable) ~= "function"
+								or type(setreadonly) ~= "function"
+								or type(newcclosure) ~= "function"
+								or type(getnamecallmethod) ~= "function" then
+								return
+							end
 
-								if v544 == "FireServer" then
-									v544 = tostring(v545[1])
+							local vqMeta = getrawmetatable(game)
+							if not vqMeta or type(vqMeta.__namecall) ~= "function" then
+								return
+							end
 
-									if v544 == "RemoteEvent" then
-										v544 = tostring(v545[2])
-
-										if v544 ~= "true" then
-											v544 = tostring(v545[2])
-
-											if v544 ~= "false" then
-
-												if not _G.UseSkill then
-													v544 = type(v545[2])
-
-													if v544 ~= "vector" then
-														v544 = CFrame.new(PositionSkillMasteryDevilFruit)
-													else
-													end
-
-													return _u0()
-													do return _u0 end
-												end
-
-											end
-
-										end
-
-									end
-
-								end
-
-								return _u0()
-								return _u0
+							local vqOldNamecall = vqMeta.__namecall
+						local vqHook = newcclosure(function(self, ...)
+								-- Preserve normal remote behavior; the previous hook
+								-- was incomplete and could not safely call its target.
+								return vqOldNamecall(self, ...)
 							end)
-							v542.__namecall = v546
+
+							setreadonly(vqMeta, false)
+							vqMeta.__namecall = vqHook
+							setreadonly(vqMeta, true)
 						end)
 						spawn(function()
 							pcall(function()
