@@ -8263,7 +8263,7 @@ if game.PlaceId ~= 2753915549 then
 
 						v654 = loadstring(game:HttpGet("https://raw.githubusercontent.com/farehamhz/RedzLib/main/RedzLib"))
 						v654 = v654()
-						v654 = v654:MakeWindow({ Title = "vqioshub", SubTitle = "by real_redz", SaveFolder = "Redz | redz lib v5.lua" })
+						v654 = v654:MakeWindow({ Title = "vqioshub", SubTitle = "by vqchimto", SaveFolder = "Redz | redz lib v5.lua" })
 						local v702 = Instance.new("ScreenGui")
 						v702.Name = "ControlGUI"
 						v702.Parent = game.CoreGui
