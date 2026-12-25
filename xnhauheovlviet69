@@ -1,32 +1,11 @@
 -- vqioshub
 
--- Safe optional hooks: some executors (including some Arceus X builds)
--- do not expose hookfunction, so never let the missing API stop startup.
-local function vqSafeHook(vqTarget)
-    if typeof(hookfunction) == "function" and typeof(vqTarget) == "function" then
-        pcall(function()
-            hookfunction(vqTarget, function() end)
-        end)
-    end
-end
-
-local vqReplicatedStorage = game:GetService("ReplicatedStorage")
-local vqEffectContainer = vqReplicatedStorage:FindFirstChild("Effect")
-if vqEffectContainer then
-    local vqContainer = vqEffectContainer:FindFirstChild("Container")
-    if vqContainer then
-        local vqDeath = vqContainer:FindFirstChild("Death")
-        local vqRespawn = vqContainer:FindFirstChild("Respawn")
-        if vqDeath then
-            local vqOk, vqModule = pcall(require, vqDeath)
-            if vqOk then vqSafeHook(vqModule) end
-        end
-        if vqRespawn then
-            local vqOk, vqModule = pcall(require, vqRespawn)
-            if vqOk then vqSafeHook(vqModule) end
-        end
-    end
-end
+local v1 = game:GetService("ReplicatedStorage")
+local v2 = require(v1.Effect.Container.Death)
+hookfunction(v2, function() end)
+v1 = game:GetService("ReplicatedStorage")
+v2 = require(v1.Effect.Container.Respawn)
+hookfunction(v2, function() end)
 
 if game.PlaceId ~= 2753915549 then
 
@@ -8284,7 +8263,7 @@ if game.PlaceId ~= 2753915549 then
 
 						v654 = loadstring(game:HttpGet("https://raw.githubusercontent.com/farehamhz/RedzLib/main/RedzLib"))
 						v654 = v654()
-						v654 = v654:MakeWindow({ Title = "vqioshub", SubTitle = "by vqioshub", SaveFolder = "vqioshub" })
+						v654 = v654:MakeWindow({ Title = "vqioshub", SubTitle = "by real_redz", SaveFolder = "Redz | redz lib v5.lua" })
 						local v702 = Instance.new("ScreenGui")
 						v702.Name = "ControlGUI"
 						v702.Parent = game.CoreGui
