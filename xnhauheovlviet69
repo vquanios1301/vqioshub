@@ -8264,8 +8264,31 @@ if game.PlaceId ~= 2753915549 then
 								end
 						end
 
-						v654 = loadstring(game:HttpGet("https://raw.githubusercontent.com/farehamhz/RedzLib/main/RedzLib"))
-						v654 = v654()
+						-- Load the UI library safely: report HTTP/compile/runtime errors
+						-- instead of calling nil when the dependency fails to load.
+						local vqUiLoadOk, vqUiLibrary = pcall(function()
+							if type(loadstring) ~= "function" then
+								error("Arceus X does not expose loadstring in this session")
+							end
+							local vqUiSource = game:HttpGet("https://raw.githubusercontent.com/farehamhz/RedzLib/main/RedzLib")
+							if type(vqUiSource) ~= "string" or #vqUiSource == 0 then
+								error("RedzLib download returned empty content")
+							end
+							local vqUiChunk, vqUiCompileError = loadstring(vqUiSource)
+							if type(vqUiChunk) ~= "function" then
+								error("RedzLib compile failed: " .. tostring(vqUiCompileError))
+							end
+							local vqUiResult = vqUiChunk()
+						if type(vqUiResult) ~= "table" then
+							error("RedzLib did not return its library table")
+						end
+							return vqUiResult
+						end)
+						if not vqUiLoadOk then
+							warn("[vqioshub] UI library load failed: " .. tostring(vqUiLibrary))
+							error("vqioshub cannot create its UI until RedzLib loads successfully")
+						end
+						v654 = vqUiLibrary
 						v654 = v654:MakeWindow({ Title = "vqioshub", SubTitle = "by vqchimto", SaveFolder = "Redz | redz lib v5.lua" })
 						local v702 = Instance.new("ScreenGui")
 						v702.Name = "ControlGUI"
@@ -19452,8 +19475,20 @@ if game.PlaceId ~= 2753915549 then
 							})
 							local v1739 = v719:AddSection({ "Settings Farming" })
 							v719:AddParagraph({ Title = "Unban Fast Attack - M1 Fruit", Content = "On: ✅" })
-							local v1741 = loadstring(game:HttpGet("https://raw.githubusercontent.com/AnhDangNhoEm/TuanAnhIOS/refs/heads/main/koby"))
-							v1741()
+							local v1741Ok, v1741 = pcall(function()
+								if type(loadstring) ~= "function" then
+									error("loadstring is unavailable")
+								end
+								local v1741Source = game:HttpGet("https://raw.githubusercontent.com/AnhDangNhoEm/TuanAnhIOS/refs/heads/main/koby")
+								local v1741Chunk, v1741CompileError = loadstring(v1741Source)
+								if type(v1741Chunk) ~= "function" then
+									error(tostring(v1741CompileError))
+								end
+								return v1741Chunk()
+							end)
+							if not v1741Ok then
+								warn("[vqioshub] Optional koby module failed: " .. tostring(v1741))
+							end
 							v719:AddToggle({
 								Name = "Bring Mod",
 								Description = "Tự Động Gom Quái",
